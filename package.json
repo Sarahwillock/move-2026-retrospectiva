@@ -1,0 +1,9 @@
+{
+  "name": "move-2026-retrospectiva",
+  "private": true,
+  "type": "module",
+  "description": "Retrospectiva MOVE 2026 e convite para o último culto",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}

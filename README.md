@@ -2,7 +2,20 @@
 
 Retrospectiva MOVE 2026 e convite para o último culto do ano.
 
-- `index.html`: o site completo (galeria 3D, mural de memórias e convite).
+- `index.html`: o site completo (galeria 3D com tour por sala, mural de memórias, álbum e convite).
 - `fotos/`: fotos de cada mês e da seção "Mais momentos".
+- `api/`: funções da Vercel que guardam fotos e vídeos enviados, comentários, memórias e confirmações no Vercel Blob.
+  Os vídeos vão direto do navegador para o Blob; `api/upload.js` só autoriza o envio (até 300 MB).
+- `vendor/blob-upload.js`: biblioteca da Vercel para o envio de vídeos pelo navegador.
+
+## Para ligar comentários e envio de fotos (Vercel)
+
+1. No projeto da Vercel: **Storage → Create → Blob**, escolha acesso **Public** e conecte ao projeto.
+2. Em **Settings → Environment Variables**, crie `ADMIN_SENHA` com a senha de administração.
+3. Faça um novo deploy (subir arquivos no GitHub já faz isso).
+
+Modo administração: abra o site com `?admin` no endereço (ex.: `https://seu-site.vercel.app/?admin`) e digite a senha.
+Nele aparecem botões para apagar fotos enviadas, comentários e memórias, e a lista de confirmações de presença.
 
 Para mudar os textos dos meses, edite a lista `HISTORIAS` no começo do script do `index.html`.
+Para mudar o tempo do tour, edite `TOUR` logo abaixo.
