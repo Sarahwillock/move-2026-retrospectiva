@@ -377,6 +377,22 @@ body.is-admin .comment .del,body.is-admin .memory-card .del{display:block}
   .photo-comments{display:block;border-left:0;border-top:1px solid var(--line);padding:16px 14px 28px}
   .comment-list{display:grid;overflow:visible;min-height:0;margin-bottom:14px}
 }
+.header-send{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:6px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.9rem;color:#fff1da;background:#ffe1af14;border:1px solid #ffe1af40;transition:background .25s}
+.header-send:hover{background:#ffe1af2a}
+.header-send[hidden]{display:none}
+#enviar,#memorias,#mais-momentos,#confirmar{scroll-margin-top:76px}
+.send{background:radial-gradient(ellipse at 15% 0%,#4a3220,transparent 55%),#241a12}
+.send h2 em{color:var(--gold)}
+.send-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,50px);align-items:center}
+.send-panel{display:grid;gap:10px}
+.send-pick{width:100%;min-height:52px;font-size:1rem;margin-top:6px}
+.send-status{font-weight:650;color:var(--gold-2);min-height:1.2em}
+.send-status a{color:var(--gold-2)}
+.send-recent{display:flex;gap:8px;flex-wrap:wrap}
+.send-recent img,.send-recent video{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #ffe1af40}
+@media(max-width:900px){.send-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.header-send .send-text{display:none}.header-send{padding:6px 11px}}
+@media(max-width:420px){.nav{gap:7px}.header-cta{white-space:nowrap;padding:5px 10px;font-size:.78rem;gap:6px}.header-send{padding:5px 9px;min-height:34px}.header-link{font-size:.85rem}.brand{font-size:1.25rem}.brand .year{font-size:.78rem}}
 .more{background:#1c140e}
 .more h2 em{color:var(--gold)}
 .photo-wall{columns:4 220px;column-gap:12px}
@@ -410,7 +426,7 @@ body.is-admin .comment .del,body.is-admin .memory-card .del{display:block}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a href="#inicio" class="brand" aria-label="MOVE 2026, início"><img id="header-logo" alt="" hidden><span id="header-wordmark">MOVE</span><span class="year">2026</span></a><nav class="nav" aria-label="Principal"><a class="header-link" href="#galeria" id="header-gallery" hidden>Galeria</a><a class="header-cta" href="#culto" id="header-culto"><span class="pulse" aria-hidden="true"></span>Último culto</a></nav></div></header>
+<header><div class="wrap"><a href="#inicio" class="brand" aria-label="MOVE 2026, início"><img id="header-logo" alt="" hidden><span id="header-wordmark">MOVE</span><span class="year">2026</span></a><nav class="nav" aria-label="Principal"><a class="header-link" href="#galeria" id="header-gallery" hidden>Galeria</a><a class="header-send" href="#enviar" id="header-send" hidden aria-label="Enviar fotos e vídeos"><span aria-hidden="true">📷</span><span class="send-text"> Enviar fotos</span></a><a class="header-cta" href="#culto" id="header-culto"><span class="pulse" aria-hidden="true"></span>Último culto</a></nav></div></header>
 <main>
 <section class="cover" id="cover">
 <div class="cover-bg" aria-hidden="true"></div>
@@ -461,6 +477,20 @@ body.is-admin .comment .del,body.is-admin .memory-card .del{display:block}
 <input class="hp" name="site" id="memory-site" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn primary" type="submit">Pregar no mural</button><p class="note" id="memory-note">Nesta prévia, as memórias ficam neste navegador.</p><p id="memory-status" role="status"></p></form></div>
 <div class="wall reveal" style="--d:.2s" id="entries" aria-live="polite"></div>
 </div></div></section>
+<section class="section send" id="enviar" hidden><div class="wrap">
+<div class="send-grid">
+<div class="reveal"><div class="eyebrow">Faça parte da galeria</div><h2>Mande suas fotos <em>e vídeos</em></h2><p class="lead">Tem algum registro de 2026 com a MOVE? Escolha o mês e envie. Ele aparece na galeria daquele mês na hora, para todo mundo ver e comentar.</p></div>
+<form class="panel send-panel reveal" id="send-form" style="--d:.1s">
+<label for="send-month">De qual mês?</label><select id="send-month"></select>
+<label for="send-name">Seu nome <span class="counter">(opcional)</span></label><input id="send-name" maxlength="40" autocomplete="given-name">
+<input type="file" id="send-files" accept="image/*,video/*" multiple hidden>
+<button class="btn primary send-pick" type="button" id="send-pick"><span aria-hidden="true">📷</span> Escolher fotos ou vídeos</button>
+<p class="note">Fotos são reduzidas automaticamente. Vídeos de até 300 MB.</p>
+<p class="send-status" id="send-status" role="status"></p>
+<div class="send-recent" id="send-recent"></div>
+</form>
+</div>
+</div></section>
 <section class="section more" id="mais-momentos"><div class="wrap">
 <div class="reveal"><div class="eyebrow">Álbum</div><h2>Mais momentos <em>de 2026</em></h2><p class="lead">Encontros, abraços e cultos que também fizeram parte da nossa história.</p></div>
 <div class="photo-wall" id="photo-wall"></div>
@@ -857,9 +887,9 @@ function deleteButton(label, action) {
 function rememberName(name) {
   if (!name) return;
   try { localStorage.setItem('move-2026-nome', name); } catch {}
-  for (const id of ['upload-name','comment-name','author']) if (!byId(id).value) byId(id).value = name;
+  for (const id of ['upload-name','comment-name','author','send-name']) if (!byId(id).value) byId(id).value = name;
 }
-try { const saved = localStorage.getItem('move-2026-nome'); if (saved) for (const id of ['upload-name','comment-name','author']) byId(id).value = saved; } catch {}
+try { const saved = localStorage.getItem('move-2026-nome'); if (saved) for (const id of ['upload-name','comment-name','author','send-name']) byId(id).value = saved; } catch {}
 function addSharedPhoto(foto) {
   const m = Number(foto.mes);
   if (!(m >= 1 && m <= 12) || chapters[m - 1].media.some(item => item.url === foto.url)) return;
@@ -893,6 +923,8 @@ const sharedReady = (async () => {
     for (const foto of fotos || []) addSharedPhoto(foto);
   } catch { return; }
   byId('memory-note').textContent = 'As memórias aparecem para todo mundo que visitar o site.';
+  byId('enviar').hidden = false;
+  byId('header-send').hidden = false;
   byId('rsvp-note').textContent = 'Sua confirmação chega direto para a liderança da MOVE.';
   try {
     const {memorias} = await api('memorias');
@@ -2093,28 +2125,26 @@ async function uploadVideo(file, mes, nome, onProgress) {
   return {url:blob.url, mes, w, h, por:slugify(nome).replace(/-/g, ' ').replace(/^x$/, ''), tipo:'video'};
 }
 byId('try-media').addEventListener('click', () => monthFiles.click());
-monthFiles.addEventListener('change', async () => {
-  const files = [...monthFiles.files].filter(file => /^(image|video)\//.test(file.type) || /\.(heic|heif|mov|mp4|m4v|webm)$/i.test(file.name));
-  monthFiles.value = '';
-  if (!files.length || !openChapter || !shared.on) return;
-  const chapter = openChapter, note = byId('media-note'), button = byId('try-media');
-  const nome = byId('upload-name').value.trim();
+async function sendFiles(fileList, monthIndex, nome, note, button, onAdded) {
+  const files = [...fileList].filter(file => /^(image|video)\//.test(file.type) || /\.(heic|heif|mov|mp4|m4v|webm)$/i.test(file.name));
+  if (!files.length || !shared.on) return 0;
+  const chapter = chapters[monthIndex];
   rememberName(nome);
   button.disabled = true;
   let sent = 0, failed = '';
   for (const [n, file] of files.entries()) {
     note.textContent = 'Enviando ' + (n + 1) + ' de ' + files.length + '…';
     try {
+      let foto;
       if (isVideoFile(file)) {
-        const foto = await uploadVideo(file, chapter.index + 1, nome, pct => {
+        foto = await uploadVideo(file, monthIndex + 1, nome, pct => {
           note.textContent = 'Enviando vídeo' + (files.length > 1 ? ' ' + (n + 1) + ' de ' + files.length : '') + '… ' + pct + '%';
         });
-        addSharedPhoto(foto); sent++; if (openChapter === chapter) renderMedia();
-        continue;
+      } else {
+        const {data, w, h} = await shrinkImage(file);
+        foto = (await api('fotos', {method:'POST', body:{mes:monthIndex + 1, nome, imagem:data, w, h}})).foto;
       }
-      const {data, w, h} = await shrinkImage(file);
-      const {foto} = await api('fotos', {method:'POST', body:{mes:chapter.index + 1, nome, imagem:data, w, h}});
-      if (foto) { addSharedPhoto(foto); sent++; if (openChapter === chapter) renderMedia(); }
+      if (foto) { addSharedPhoto(foto); sent++; onAdded?.(foto); }
     } catch (error) {
       failed = error.message;
     }
@@ -2123,7 +2153,45 @@ monthFiles.addEventListener('change', async () => {
   note.textContent = sent
     ? (sent === 1 ? 'Pronto! Já está em ' : 'Pronto! ' + sent + ' arquivos já estão em ') + chapter.name.toLowerCase() + '.' + (failed ? ' ' + failed : '')
     : failed || 'Não foi possível enviar agora.';
+  return sent;
+}
+monthFiles.addEventListener('change', async () => {
+  const files = [...monthFiles.files];
+  monthFiles.value = '';
+  if (!openChapter) return;
+  const chapter = openChapter;
+  await sendFiles(files, chapter.index, byId('upload-name').value.trim(), byId('media-note'), byId('try-media'), () => { if (openChapter === chapter) renderMedia(); });
 });
+
+/* ---------- seção "Mande suas fotos e vídeos" ---------- */
+byId('send-month').replaceChildren(...names.map((name, i) => new Option(name, i)));
+byId('send-month').value = String(Math.min(new Date().getMonth(), 11));
+byId('send-pick').addEventListener('click', () => byId('send-files').click());
+byId('send-files').addEventListener('change', async () => {
+  const input = byId('send-files'), files = [...input.files];
+  input.value = '';
+  const monthIndex = Number(byId('send-month').value);
+  const status = byId('send-status');
+  const sent = await sendFiles(files, monthIndex, byId('send-name').value.trim(), status, byId('send-pick'), foto => {
+    const el = document.createElement(foto.tipo === 'video' ? 'video' : 'img');
+    el.src = foto.tipo === 'video' ? foto.url + '#t=0.5' : foto.url;
+    if (foto.tipo === 'video') { el.muted = true; el.preload = 'metadata'; el.setAttribute('playsinline', ''); } else el.alt = 'Foto enviada';
+    byId('send-recent').prepend(el);
+  });
+  if (sent) {
+    const link = document.createElement('a');
+    link.href = '#galeria'; link.textContent = 'Ver na galeria de ' + names[monthIndex].toLowerCase();
+    link.addEventListener('click', event => { event.preventDefault(); gallery?.pauseTour(); openMonth(chapters[monthIndex]); });
+    status.append(' ', link);
+  }
+});
+function goToSend() {
+  const show = () => byId('enviar').scrollIntoView({behavior:reducedMotion.matches ? 'auto' : 'smooth', block:'start'});
+  gallery?.pauseTour();
+  if (monthDialog.open) monthDialog.close();
+  if (location.hash !== '#galeria') { location.hash = '#galeria'; setTimeout(show, 350); } else show();
+}
+byId('header-send').addEventListener('click', event => { event.preventDefault(); goToSend(); });
 photoDialog.addEventListener('close', () => { byId('large-video').pause(); });
 monthDialog.addEventListener('close', () => {
   for (const video of monthDialog.querySelectorAll('video')) video.pause();
