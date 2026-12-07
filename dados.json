@@ -1,0 +1,697 @@
+{
+ "textos": {
+  "1": "Mês de definir sonhos com o Senhor. Foi quando planejamos como iríamos viver a MOVE: um tempo de alinhamento e estruturação, para que pudéssemos viver o melhor de Deus.",
+  "2": "O início de novos vínculos. Rimos muito, choramos muito também (com direito a muito ranho!) e comemos muita comida boa do Alan. Tivemos um acampamento maravilhoso, com fantasias únicas (kkk), festa, muita música boa e palavras marcantes. E os GCs começaram a nascer.",
+  "3": "Começaram os nossos MOVENITEs, com o nosso amado \"Shalom, amada igreja!\". Ali percebemos que não seria apenas mais um ano, mas uma trajetória de crescimento e constância.",
+  "4": "Descobrimos novos talentos: dança, canto, atuação, tudo isso na MOVE. E entendemos que o ato da cruz do nosso Senhor Jesus Cristo não é algo para esquecer, mas para lembrar em amor, porque é por Ele que vivemos e avançamos.",
+  "5": "Continuamos avançando: criando amizades, fazendo parte dos GCs e ampliando o corpo de GCs da MOVE. Dava para sentir que algo a mais estava por vir.",
+  "6": "Que mês bom! Rimos, dançamos e cantamos, e a noite de jogos vai ficar para a história. Também foi o mês do amor: casais MOVE nascendo e a conferência de relacionamento. O amor estava no ar.",
+  "7": "Fechamos o primeiro semestre com ainda mais persistência e seguimos caminhando juntos. Alguns de nós se formaram na escola Huios. Existe alegria maior do que aprender mais sobre o nosso Deus?",
+  "8": "Mês de levar luz para as ruas. Saímos das quatro paredes, adoramos juntos e vimos Deus agir em cada encontro. A MOVE seguiu em movimento, unida e cheia de fé.",
+  "9": "Mês de muito ensino para a nossa vida profissional no Hangout, para crescermos e influenciarmos esta geração.",
+  "10": "Mês de constância. Seguimos firmes nos encontros e nos GCs, cuidando uns dos outros e descobrindo que a fidelidade de Deus não falha em nenhuma estação.",
+  "11": "Mês de colher o que foi plantado. Celebramos juntos nos MOVENITEs e nos GCs, e olhamos para trás com gratidão por tudo o que Deus fez ao longo do ano.",
+  "12": "Em cada encontro, Deus escreveu um pedaço da nossa história. Ainda há tanto para viver juntos. Vem descobrir com a gente como essa nova história vai começar."
+ },
+ "months": {
+  "1": [],
+  "2": [
+   {
+    "src": "fotos/02-fevereiro/01.jpg",
+    "w": 1200,
+    "h": 1600
+   },
+   {
+    "src": "fotos/02-fevereiro/02.jpg",
+    "w": 1200,
+    "h": 1600
+   },
+   {
+    "src": "fotos/02-fevereiro/03.jpg",
+    "w": 1600,
+    "h": 1200
+   },
+   {
+    "src": "fotos/02-fevereiro/04.jpg",
+    "w": 1200,
+    "h": 1600
+   }
+  ],
+  "3": [
+   {
+    "src": "fotos/03-marco/01.jpg",
+    "w": 1200,
+    "h": 1600
+   },
+   {
+    "src": "fotos/03-marco/02.jpg",
+    "w": 1200,
+    "h": 1600
+   },
+   {
+    "src": "fotos/03-marco/03.jpg",
+    "w": 1200,
+    "h": 1600
+   },
+   {
+    "src": "fotos/03-marco/04.jpg",
+    "w": 1600,
+    "h": 898
+   },
+   {
+    "src": "fotos/03-marco/05.jpg",
+    "w": 892,
+    "h": 1600
+   },
+   {
+    "src": "fotos/03-marco/06.jpg",
+    "w": 898,
+    "h": 1600
+   },
+   {
+    "src": "fotos/03-marco/07.jpg",
+    "w": 1600,
+    "h": 898
+   },
+   {
+    "src": "fotos/03-marco/08.jpg",
+    "w": 898,
+    "h": 1600
+   },
+   {
+    "src": "fotos/03-marco/09.jpg",
+    "w": 1600,
+    "h": 898
+   },
+   {
+    "src": "fotos/03-marco/10.jpg",
+    "w": 1600,
+    "h": 898
+   },
+   {
+    "src": "fotos/03-marco/11.jpg",
+    "w": 898,
+    "h": 1600
+   }
+  ],
+  "4": [
+   {
+    "src": "fotos/04-abril/01.jpg",
+    "w": 1170,
+    "h": 1443
+   },
+   {
+    "src": "fotos/04-abril/02.jpg",
+    "w": 892,
+    "h": 1600
+   },
+   {
+    "src": "fotos/04-abril/03.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "src": "fotos/04-abril/04.jpg",
+    "w": 902,
+    "h": 1600
+   },
+   {
+    "src": "fotos/04-abril/05.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "src": "fotos/04-abril/06.jpg",
+    "w": 1170,
+    "h": 1321
+   },
+   {
+    "src": "fotos/04-abril/07.jpg",
+    "w": 1170,
+    "h": 762
+   },
+   {
+    "src": "fotos/04-abril/08.jpg",
+    "w": 1600,
+    "h": 1066
+   },
+   {
+    "src": "fotos/04-abril/09.jpg",
+    "w": 1066,
+    "h": 1600
+   },
+   {
+    "src": "fotos/04-abril/10.jpg",
+    "w": 1600,
+    "h": 1066
+   },
+   {
+    "src": "fotos/04-abril/11.jpg",
+    "w": 1600,
+    "h": 1066
+   }
+  ],
+  "5": [
+   {
+    "src": "fotos/05-maio/01.jpg",
+    "w": 1600,
+    "h": 898
+   },
+   {
+    "src": "fotos/05-maio/02.jpg",
+    "w": 1200,
+    "h": 1600
+   },
+   {
+    "src": "fotos/05-maio/03.jpg",
+    "w": 1200,
+    "h": 1600
+   },
+   {
+    "src": "fotos/05-maio/04.jpg",
+    "w": 1200,
+    "h": 1600
+   },
+   {
+    "src": "fotos/05-maio/05.jpg",
+    "w": 1200,
+    "h": 1600
+   },
+   {
+    "src": "fotos/05-maio/06.jpg",
+    "w": 1280,
+    "h": 853
+   },
+   {
+    "src": "fotos/05-maio/07.jpg",
+    "w": 1280,
+    "h": 853
+   },
+   {
+    "src": "fotos/05-maio/08.jpg",
+    "w": 1200,
+    "h": 1600
+   },
+   {
+    "src": "fotos/05-maio/09.jpg",
+    "w": 1600,
+    "h": 1066
+   },
+   {
+    "src": "fotos/05-maio/10.jpg",
+    "w": 1170,
+    "h": 762
+   },
+   {
+    "src": "fotos/05-maio/11.jpg",
+    "w": 960,
+    "h": 1280
+   },
+   {
+    "src": "fotos/05-maio/12.jpg",
+    "w": 1600,
+    "h": 1200
+   },
+   {
+    "src": "fotos/05-maio/13.jpg",
+    "w": 1200,
+    "h": 1600
+   }
+  ],
+  "6": [
+   {
+    "src": "fotos/06-junho/01.jpg",
+    "w": 898,
+    "h": 1600
+   },
+   {
+    "src": "fotos/06-junho/02.jpg",
+    "w": 1200,
+    "h": 1600
+   }
+  ],
+  "7": [],
+  "8": [
+   {
+    "src": "fotos/08-agosto/01.jpg",
+    "w": 1600,
+    "h": 898
+   },
+   {
+    "src": "fotos/08-agosto/02.jpg",
+    "w": 1600,
+    "h": 1067
+   },
+   {
+    "src": "fotos/08-agosto/03.jpg",
+    "w": 1600,
+    "h": 1067
+   },
+   {
+    "src": "fotos/08-agosto/04.jpg",
+    "w": 1600,
+    "h": 1067
+   },
+   {
+    "src": "fotos/08-agosto/05.jpg",
+    "w": 1600,
+    "h": 1067
+   },
+   {
+    "src": "fotos/08-agosto/06.jpg",
+    "w": 1600,
+    "h": 1600
+   },
+   {
+    "src": "fotos/08-agosto/07.jpg",
+    "w": 1600,
+    "h": 1067
+   },
+   {
+    "src": "fotos/08-agosto/08.jpg",
+    "w": 1600,
+    "h": 1067
+   },
+   {
+    "src": "fotos/08-agosto/09.jpg",
+    "w": 1600,
+    "h": 1066
+   },
+   {
+    "src": "fotos/08-agosto/10.jpg",
+    "w": 1600,
+    "h": 1066
+   },
+   {
+    "src": "fotos/08-agosto/11.jpg",
+    "w": 1600,
+    "h": 1066
+   },
+   {
+    "src": "fotos/08-agosto/12.jpg",
+    "w": 1600,
+    "h": 1066
+   },
+   {
+    "src": "fotos/08-agosto/13.jpg",
+    "w": 1600,
+    "h": 1066
+   },
+   {
+    "src": "fotos/08-agosto/14.jpg",
+    "w": 1600,
+    "h": 1066
+   },
+   {
+    "src": "fotos/08-agosto/15.jpg",
+    "w": 1600,
+    "h": 1066
+   },
+   {
+    "src": "fotos/08-agosto/16.jpg",
+    "w": 720,
+    "h": 1280
+   },
+   {
+    "src": "fotos/08-agosto/17.jpg",
+    "w": 1200,
+    "h": 1600
+   },
+   {
+    "src": "fotos/08-agosto/18.jpg",
+    "w": 1200,
+    "h": 1600
+   }
+  ],
+  "9": [
+   {
+    "src": "fotos/09-setembro/01.jpg",
+    "w": 1600,
+    "h": 898
+   },
+   {
+    "src": "fotos/09-setembro/02.jpg",
+    "w": 1067,
+    "h": 1600
+   },
+   {
+    "src": "fotos/09-setembro/03.jpg",
+    "w": 1200,
+    "h": 1600
+   },
+   {
+    "src": "fotos/09-setembro/04.jpg",
+    "w": 1600,
+    "h": 1067
+   },
+   {
+    "src": "fotos/09-setembro/05.jpg",
+    "w": 1200,
+    "h": 1600
+   }
+  ],
+  "10": [
+   {
+    "src": "fotos/10-outubro/01.jpg",
+    "w": 898,
+    "h": 1600
+   }
+  ],
+  "11": [
+   {
+    "src": "fotos/11-novembro/01.jpg",
+    "w": 1600,
+    "h": 898
+   },
+   {
+    "src": "fotos/11-novembro/02.jpg",
+    "w": 1600,
+    "h": 901
+   },
+   {
+    "src": "fotos/11-novembro/03.jpg",
+    "w": 901,
+    "h": 1600
+   },
+   {
+    "src": "fotos/11-novembro/04.jpg",
+    "w": 1600,
+    "h": 901
+   },
+   {
+    "src": "fotos/11-novembro/05.jpg",
+    "w": 1600,
+    "h": 901
+   },
+   {
+    "src": "fotos/11-novembro/06.jpg",
+    "w": 1600,
+    "h": 901
+   },
+   {
+    "src": "fotos/11-novembro/07.jpg",
+    "w": 1600,
+    "h": 901
+   },
+   {
+    "src": "fotos/11-novembro/08.jpg",
+    "w": 1600,
+    "h": 901
+   },
+   {
+    "src": "fotos/11-novembro/09.jpg",
+    "w": 1600,
+    "h": 901
+   },
+   {
+    "src": "fotos/11-novembro/10.jpg",
+    "w": 1600,
+    "h": 901
+   }
+  ],
+  "12": [
+   {
+    "src": "fotos/12-dezembro/01.jpg",
+    "w": 1600,
+    "h": 898
+   }
+  ]
+ },
+ "mais": [
+  {
+   "src": "fotos/mais-momentos/01.jpg",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "src": "fotos/mais-momentos/02.jpg",
+   "w": 1201,
+   "h": 1600
+  },
+  {
+   "src": "fotos/mais-momentos/03.jpg",
+   "w": 1201,
+   "h": 1600
+  },
+  {
+   "src": "fotos/mais-momentos/04.jpg",
+   "w": 1201,
+   "h": 1600
+  },
+  {
+   "src": "fotos/mais-momentos/05.jpg",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "src": "fotos/mais-momentos/06.jpg",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "src": "fotos/mais-momentos/07.jpg",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "src": "fotos/mais-momentos/08.jpg",
+   "w": 960,
+   "h": 1280
+  },
+  {
+   "src": "fotos/mais-momentos/09.jpg",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "src": "fotos/mais-momentos/10.jpg",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "src": "fotos/mais-momentos/11.jpg",
+   "w": 960,
+   "h": 1280
+  },
+  {
+   "src": "fotos/mais-momentos/12.jpg",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "src": "fotos/mais-momentos/13.jpg",
+   "w": 1201,
+   "h": 1600
+  },
+  {
+   "src": "fotos/mais-momentos/14.jpg",
+   "w": 1201,
+   "h": 1600
+  },
+  {
+   "src": "fotos/mais-momentos/15.jpg",
+   "w": 1201,
+   "h": 1600
+  },
+  {
+   "src": "fotos/mais-momentos/16.jpg",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "src": "fotos/mais-momentos/17.jpg",
+   "w": 1125,
+   "h": 1497
+  },
+  {
+   "src": "fotos/mais-momentos/18.jpg",
+   "w": 452,
+   "h": 367
+  },
+  {
+   "src": "fotos/mais-momentos/19.jpg",
+   "w": 368,
+   "h": 472
+  },
+  {
+   "src": "fotos/mais-momentos/20.jpg",
+   "w": 330,
+   "h": 234
+  },
+  {
+   "src": "fotos/mais-momentos/21.jpg",
+   "w": 1600,
+   "h": 1198
+  },
+  {
+   "src": "fotos/mais-momentos/22.jpg",
+   "w": 1578,
+   "h": 1600
+  },
+  {
+   "src": "fotos/mais-momentos/23.jpg",
+   "w": 900,
+   "h": 1600
+  },
+  {
+   "src": "fotos/mais-momentos/24.jpg",
+   "w": 1170,
+   "h": 1000
+  },
+  {
+   "src": "fotos/mais-momentos/25.jpg",
+   "w": 640,
+   "h": 641
+  },
+  {
+   "src": "fotos/mais-momentos/26.jpg",
+   "w": 1280,
+   "h": 853
+  },
+  {
+   "src": "fotos/mais-momentos/27.jpg",
+   "w": 1280,
+   "h": 853
+  },
+  {
+   "src": "fotos/mais-momentos/28.jpg",
+   "w": 1280,
+   "h": 853
+  },
+  {
+   "src": "fotos/mais-momentos/29.jpg",
+   "w": 853,
+   "h": 1280
+  },
+  {
+   "src": "fotos/mais-momentos/30.jpg",
+   "w": 1280,
+   "h": 853
+  },
+  {
+   "src": "fotos/mais-momentos/31.jpg",
+   "w": 1280,
+   "h": 853
+  },
+  {
+   "src": "fotos/mais-momentos/32.jpg",
+   "w": 1280,
+   "h": 853
+  },
+  {
+   "src": "fotos/mais-momentos/33.jpg",
+   "w": 853,
+   "h": 1280
+  },
+  {
+   "src": "fotos/mais-momentos/34.jpg",
+   "w": 1280,
+   "h": 853
+  },
+  {
+   "src": "fotos/mais-momentos/35.jpg",
+   "w": 1280,
+   "h": 853
+  },
+  {
+   "src": "fotos/mais-momentos/36.jpg",
+   "w": 1280,
+   "h": 853
+  },
+  {
+   "src": "fotos/mais-momentos/37.jpg",
+   "w": 1280,
+   "h": 853
+  },
+  {
+   "src": "fotos/mais-momentos/38.jpg",
+   "w": 1600,
+   "h": 1201
+  },
+  {
+   "src": "fotos/mais-momentos/39.jpg",
+   "w": 1600,
+   "h": 1201
+  },
+  {
+   "src": "fotos/mais-momentos/40.jpg",
+   "w": 1201,
+   "h": 1600
+  },
+  {
+   "src": "fotos/mais-momentos/41.jpg",
+   "w": 1201,
+   "h": 1600
+  },
+  {
+   "src": "fotos/mais-momentos/42.jpg",
+   "w": 1600,
+   "h": 1201
+  },
+  {
+   "src": "fotos/mais-momentos/43.jpg",
+   "w": 1201,
+   "h": 1600
+  },
+  {
+   "src": "fotos/mais-momentos/44.jpg",
+   "w": 1201,
+   "h": 1600
+  },
+  {
+   "src": "fotos/mais-momentos/45.jpg",
+   "w": 1201,
+   "h": 1600
+  },
+  {
+   "src": "fotos/mais-momentos/46.jpg",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "src": "fotos/mais-momentos/47.jpg",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "src": "fotos/mais-momentos/48.jpg",
+   "w": 960,
+   "h": 1280
+  },
+  {
+   "src": "fotos/mais-momentos/49.jpg",
+   "w": 960,
+   "h": 1280
+  },
+  {
+   "src": "fotos/mais-momentos/50.jpg",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "src": "fotos/mais-momentos/51.jpg",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "fotos/mais-momentos/52.jpg",
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "src": "fotos/mais-momentos/53.jpg",
+   "w": 1600,
+   "h": 1200
+  },
+  {
+   "src": "fotos/mais-momentos/54.jpg",
+   "w": 880,
+   "h": 1160
+  },
+  {
+   "src": "fotos/mais-momentos/55.jpg",
+   "w": 1200,
+   "h": 1600
+  }
+ ]
+}

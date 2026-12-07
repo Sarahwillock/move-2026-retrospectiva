@@ -14,7 +14,11 @@ Retrospectiva MOVE 2026 e convite para o último culto do ano.
 2. Em **Settings → Environment Variables**, crie `ADMIN_SENHA` com a senha de administração.
 3. Faça um novo deploy (subir arquivos no GitHub já faz isso).
 
-Modo administração: abra o site com `?admin` no endereço (ex.: `https://seu-site.vercel.app/?admin`) e digite a senha.
+Área administrativa: abra `admin.html` (ex.: `https://seu-site.vercel.app/admin.html`) e digite a senha.
+Nela dá para editar os textos dos meses, ocultar fotos originais, apagar fotos e vídeos enviados, comentários e memórias, e ver/baixar as confirmações.
+`dados.json` lista as fotos originais e os textos padrão usados pela administração.
+
+Modo rápido no próprio site: abra o site com `?admin` no endereço (ex.: `https://seu-site.vercel.app/?admin`) e digite a senha.
 Nele aparecem botões para apagar fotos enviadas, comentários e memórias, e a lista de confirmações de presença.
 
 Para mudar os textos dos meses, edite a lista `HISTORIAS` no começo do script do `index.html`.

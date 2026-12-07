@@ -1,5 +1,6 @@
 // Funções de apoio compartilhadas pelas rotas em /api.
 // Arquivos que começam com "_" não viram rotas na Vercel.
+import { timingSafeEqual, createHash, createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 import { put, list, del } from '@vercel/blob';
 
 export { put, list, del };
@@ -37,7 +38,7 @@ export function blobReady() {
 export function isAdmin(req) {
   const senha = process.env.ADMIN_SENHA;
   const dada = req.headers['x-admin-senha'];
-  return Boolean(senha) && typeof dada === 'string' && dada.length === senha.length && dada === senha;
+  return Boolean(senha) && typeof dada === 'string' && timingSafeEqual(createHash('sha256').update(dada).digest(), createHash('sha256').update(senha).digest());
 }
 
 // Um blob é desta loja quando o endereço é do armazenamento da Vercel e está na pasta esperada.
@@ -52,6 +53,7 @@ export function ownBlobUrl(url, pasta) {
 
 // Lê os registros JSON guardados numa pasta, do mais novo para o mais antigo.
 export async function readRecords(prefix, limite = 200) {
+  if (prefix === 'confirmacoes/') privateKey();
   const blobs = [];
   let cursor;
   do {
@@ -65,7 +67,14 @@ export async function readRecords(prefix, limite = 200) {
     try {
       const r = await fetch(blob.url, { cache: 'no-store' });
       if (!r.ok) return null;
-      const dados = await r.json();
+      let dados = await r.json();
+      if (prefix === 'confirmacoes/') {
+        if (!dados.enc) return null;
+        const key = privateKey();
+        const decipher = createDecipheriv('aes-256-gcm', key, Buffer.from(dados.iv, 'base64'));
+        decipher.setAuthTag(Buffer.from(dados.tag, 'base64'));
+        dados = JSON.parse(Buffer.concat([decipher.update(Buffer.from(dados.enc, 'base64')), decipher.final()]).toString());
+      }
       return { ...dados, id: blob.url };
     } catch {
       return null;
@@ -74,9 +83,22 @@ export async function readRecords(prefix, limite = 200) {
   return itens.filter(Boolean);
 }
 
+function privateKey() {
+  const secret = process.env.RSVP_ENCRYPTION_KEY;
+  if (!secret || !/^[a-f0-9]{64}$/i.test(secret)) throw new Error('RSVP encryption key missing');
+  return Buffer.from(secret, 'hex');
+}
+
 export async function saveRecord(prefix, dados) {
   const registro = { ...dados, em: new Date().toISOString() };
-  const blob = await put(prefix + Date.now() + '.json', JSON.stringify(registro), {
+  let payload = registro;
+  if (prefix === 'confirmacoes/') {
+    const iv = randomBytes(12);
+    const cipher = createCipheriv('aes-256-gcm', privateKey(), iv);
+    const enc = Buffer.concat([cipher.update(JSON.stringify(registro)), cipher.final()]);
+    payload = { iv: iv.toString('base64'), tag: cipher.getAuthTag().toString('base64'), enc: enc.toString('base64') };
+  }
+  const blob = await put(prefix + Date.now() + '.json', JSON.stringify(payload), {
     access: 'public',
     contentType: 'application/json',
     addRandomSuffix: true
