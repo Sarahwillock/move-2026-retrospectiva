@@ -461,7 +461,7 @@ body.is-admin .comment .del,body.is-admin .memory-card .del{display:block}
 <div class="museum-top">
 <h1 id="gallery-title" tabindex="-1">A galeria</h1>
 <p class="museum-hint" id="museum-hint">Cada mês tem a sua sala. Arraste para olhar, toque no chão para caminhar e na obra para vê-la de perto.</p>
-<ol class="timeline" id="timeline" aria-label="Ir direto para um mês"></ol>
+<div id="tour-audio" style="pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn" id="tour-sound" type="button" aria-pressed="false">Ativar som</button><label for="tour-volume">Volume</label><input id="tour-volume" type="range" min="0" max="100" value="80" style="width:85px;margin:0"><span id="tour-audio-status" role="status" style="font-size:12px"></span></div><ol class="timeline" id="timeline" aria-label="Ir direto para um mês"></ol>
 <p id="reduced-arrival" hidden>Chegou a hora de ver tudo que vivemos.</p>
 </div>
 <aside class="room-story" id="room-story" hidden aria-live="polite">
@@ -604,6 +604,14 @@ const HISTORIAS = {
 const TOUR = { mes: 2.5, foto: 4, obra: 3 };
 /* Na retrospectiva (botão "Galeria"), o tour passa por todos os meses seguidos */
 const RETROSPECTIVA = { foto: 3, texto: 7, videoMax: 15 };
+let tourSound = false, tourVolume = .8;
+function updateTourSound() {
+  const button = document.getElementById('tour-sound');
+  button.textContent = tourSound ? 'Desativar som' : 'Ativar som';
+  button.setAttribute('aria-pressed', String(tourSound));
+  gallery?.updateAudio();
+}
+
 /* Sala de exposição: tempo em cada foto e em cada placa de mês */
 const EXPOSICAO = { foto: 2.5, mes: 2 };
 
@@ -1148,6 +1156,8 @@ function startRetrospective() {
   if (location.hash !== '#galeria') { location.hash = '#galeria'; setTimeout(begin, 500); } else begin();
 }
 byId('header-gallery').addEventListener('click', event => { event.preventDefault(); startRetrospective(); });
+byId('tour-sound').addEventListener('click', () => { tourSound = !tourSound; updateTourSound(); });
+byId('tour-volume').addEventListener('input', event => { tourVolume = Number(event.target.value) / 100; updateTourSound(); });
 byId('story-close').addEventListener('click', () => { gallery?.setRetro(false); hideRoomStory(); });
 byId('story-stay').addEventListener('click', () => {
   gallery?.setRetro(false);
@@ -2088,7 +2098,17 @@ function buildGallery(THREE, RoomEnvironment, mergeGeometries) {
   const state = {pos:new V3(), yaw:0, pitch:0};
   let tween = null, active = false, dirty = true, roomNow = -1;
   let tour = null, toured = false, retro = false, playing = null;
-  function stopVideo() { if (playing) { playing.pause(); playing = null; } }
+  function stopVideo() { if (playing) { playing.pause(); playing.muted = true; playing = null; } byId('tour-audio-status').textContent = ''; }
+  function playWallVideo(video) {
+    video.volume = tourVolume;
+    video.muted = !tourSound || tourVolume === 0;
+    video.play().catch(() => {
+      if (playing !== video || tour?.paused) return;
+      video.muted = true;
+      if (tourSound) byId('tour-audio-status').textContent = 'Toque em desativar e ativar som para liberar o áudio.';
+      video.play().catch(() => {});
+    });
+  }
   const view0 = r => camera.aspect < .8 ? {pos:r.tallStation, yaw:r.tallYaw, pitch:r.tallPitch} : {pos:r.station, yaw:r.stationYaw, pitch:r.stationPitch};
   function tourState(extra) { return Object.assign({active:true, room:tour.room, step:tour.steps[tour.i], paused:tour.paused}, extra); }
   function stopTour() { stopVideo(); if (!tour) return; clearTimeout(tour.timer); tour = null; onTourUpdate({active:false}); }
@@ -2131,7 +2151,7 @@ function buildGallery(THREE, RoomEnvironment, mergeGeometries) {
         hold = isFinite(d) && d > 0 ? clamp(d, 4, RETROSPECTIVA.videoMax) * 1000 : 10000;
         step.hold = hold;
       }
-      step.video.play().catch(() => {});
+      playWallVideo(step.video);
     }
     t.started = performance.now(); t.remaining = hold;
     onTourUpdate(tourState({hold, total:step.hold}));
@@ -2331,6 +2351,14 @@ function buildGallery(THREE, RoomEnvironment, mergeGeometries) {
     refreshMonth(index) { rebuildRoom(index); },
     toggleTour() { if (tour?.paused) resumeTour(); else pauseTour(); },
     pauseTour() { pauseTour(); },
+    updateAudio() {
+      byId('tour-audio-status').textContent = '';
+      if (playing) {
+        playing.volume = tourVolume;
+        playing.muted = !tourSound || tourVolume === 0;
+        if (!tour?.paused) playWallVideo(playing);
+      }
+    },
     skipTour() { if (!tour) return; clearTimeout(tour.timer); tour.paused = false; tour.i = Math.min(tour.i + 1, tour.steps.length - 1); runStep(); },
     walk(distance) {
       pauseTour();
@@ -2374,9 +2402,11 @@ function openPhoto(src, thumb, name, meta = {}) {
   const large = byId('large-photo'), video = byId('large-video');
   const isVideo = meta.type === 'video';
   large.hidden = isVideo; video.hidden = !isVideo;
+  gallery?.pauseTour();
   if (isVideo) {
     large.removeAttribute('src');
     video.src = src;
+    video.muted = false; video.volume = tourVolume || .8;
     video.setAttribute('aria-label', name || 'Vídeo da MOVE');
   } else {
     video.pause(); video.removeAttribute('src'); video.load();
@@ -2393,6 +2423,7 @@ function openPhoto(src, thumb, name, meta = {}) {
   byId('comment-status').textContent = '';
   if (shared.on) loadComments(currentPhoto.key);
   if (!photoDialog.open) photoDialog.showModal();
+  if (isVideo) video.play().catch(() => {});
 }
 const timeAgo = iso => {
   const s = (Date.now() - new Date(iso)) / 1000;
