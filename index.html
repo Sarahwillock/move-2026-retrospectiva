@@ -461,7 +461,7 @@ body.is-admin .comment .del,body.is-admin .memory-card .del{display:block}
 <div class="museum-top">
 <h1 id="gallery-title" tabindex="-1">A galeria</h1>
 <p class="museum-hint" id="museum-hint">Cada mês tem a sua sala. Arraste para olhar, toque no chão para caminhar e na obra para vê-la de perto.</p>
-<div id="tour-audio" style="pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn" id="tour-sound" type="button" aria-pressed="false">Ativar som</button><label for="tour-volume">Volume</label><input id="tour-volume" type="range" min="0" max="100" value="80" style="width:85px;margin:0"><span id="tour-audio-status" role="status" style="font-size:12px"></span></div><ol class="timeline" id="timeline" aria-label="Ir direto para um mês"></ol>
+<div id="tour-audio" style="pointer-events:auto;display:none;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn" id="tour-sound" type="button" aria-pressed="false">Ativar som</button><label for="tour-volume">Volume</label><input id="tour-volume" type="range" min="0" max="100" value="80" style="width:85px;margin:0"><span id="tour-audio-status" role="status" style="font-size:12px"></span></div><ol class="timeline" id="timeline" aria-label="Ir direto para um mês"></ol>
 <p id="reduced-arrival" hidden>Chegou a hora de ver tudo que vivemos.</p>
 </div>
 <aside class="room-story" id="room-story" hidden aria-live="polite">
@@ -2098,7 +2098,7 @@ function buildGallery(THREE, RoomEnvironment, mergeGeometries) {
   const state = {pos:new V3(), yaw:0, pitch:0};
   let tween = null, active = false, dirty = true, roomNow = -1;
   let tour = null, toured = false, retro = false, playing = null;
-  function stopVideo() { if (playing) { playing.pause(); playing.muted = true; playing = null; } byId('tour-audio-status').textContent = ''; }
+  function stopVideo() { byId('tour-audio').style.display = 'none'; if (playing) { playing.pause(); playing.muted = true; playing = null; } byId('tour-audio-status').textContent = ''; }
   function playWallVideo(video) {
     video.volume = tourVolume;
     video.muted = !tourSound || tourVolume === 0;
@@ -2145,6 +2145,7 @@ function buildGallery(THREE, RoomEnvironment, mergeGeometries) {
     if (step.kind === 'text') { const room = t.room; stopTour(); showRoomStory(room, retro && room < LAST ? RETROSPECTIVA.texto : 0); if (room === LAST) retro = false; return; }
     if (step.video) {
       playing = step.video;
+      byId('tour-audio').style.display = 'flex';
       if (!t.remaining && hold === step.hold) {
         try { step.video.currentTime = 0; } catch {}
         const d = step.video.duration;
