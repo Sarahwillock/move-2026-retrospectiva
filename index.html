@@ -482,16 +482,6 @@ body.is-admin .comment .del,body.is-admin .memory-card .del{display:block}
 <button class="btn look" id="museum-right" type="button" aria-label="Olhar à direita">›</button>
 </div>
 </div></section>
-<section class="section memories" id="memorias"><div class="wrap">
-<div class="reveal"><div class="eyebrow">Mural de memórias</div><h2>O que mais te <em>marcou?</em></h2><p class="lead">Escreva um momento de 2026 que você não quer esquecer. Cada memória vira um cartão no mural.</p></div>
-<div class="memories-grid">
-<div class="panel reveal" style="--d:.1s"><h3>Deixe sua memória</h3><form id="memory-form">
-<label for="author">Seu nome <span class="counter">(opcional)</span></label><input id="author" maxlength="60" autocomplete="given-name">
-<label for="event">Qual foi o momento?</label><select id="event"></select>
-<div class="field-row"><label for="memory">Sua memória</label><span class="counter" id="memory-count">0/700</span></div><textarea id="memory" maxlength="700" required placeholder="Aquele dia em que…"></textarea>
-<input class="hp" name="site" id="memory-site" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn primary" type="submit">Pregar no mural</button><p class="note" id="memory-note">Nesta prévia, as memórias ficam neste navegador.</p><p id="memory-status" role="status"></p></form></div>
-<div class="wall reveal" style="--d:.2s" id="entries" aria-live="polite"></div>
-</div></div></section>
 <section class="section send" id="enviar" hidden><div class="wrap">
 <div class="send-grid">
 <div class="reveal"><div class="eyebrow">Faça parte da galeria</div><h2>Mande suas fotos <em>e vídeos</em></h2><p class="lead">Tem algum registro de 2026 com a MOVE? Escolha o mês e envie. Ele aparece na galeria daquele mês na hora, para todo mundo ver e comentar.</p></div>
@@ -539,12 +529,22 @@ body.is-admin .comment .del,body.is-admin .memory-card .del{display:block}
 </div>
 <div class="rsvp-panel reveal" id="confirmar">
 <div><div class="eyebrow">Confirme sua presença</div><h2>Vamos fechar 2026 <em>juntos?</em></h2><p>Deixe seu nome para a gente saber que você vem.</p></div>
-<div><form id="rsvp"><label for="guest">Seu nome</label><input id="guest" name="guest" autocomplete="name" maxlength="120" required><label for="guests-count">Quantas pessoas vêm com você?</label><select id="guests-count"><option value="0">Só eu</option><option value="1">Eu + 1</option><option value="2">Eu + 2</option><option value="3">Eu + 3</option><option value="4">Eu + 4 ou mais</option></select><button class="btn primary" type="submit">Confirmar presença</button><p class="note" id="rsvp-note">Formulário de prévia. A confirmação fica neste dispositivo.</p></form><div class="admin-only admin-rsvp" id="admin-rsvp" hidden></div><p id="rsvp-status" class="rsvp-done" role="status"></p></div>
+<div><form id="rsvp"><label for="guest">Seu nome</label><input id="guest" name="guest" autocomplete="name" maxlength="120" required><label for="guests-count">Quantas pessoas vêm com você?</label><select id="guests-count"><option value="0">Só eu</option><option value="1">Eu + 1</option><option value="2">Eu + 2</option><option value="3">Eu + 3</option><option value="4">Eu + 4 ou mais</option></select><button class="btn primary" type="submit">Confirmar presença</button><p class="note" id="rsvp-note">Formulário de prévia. A confirmação fica neste dispositivo.</p></form><div class="admin-only admin-rsvp" id="admin-rsvp" hidden></div><p id="rsvp-status" class="rsvp-done" role="status"></p><button class="btn" id="skip-rsvp" type="button">Continuar sem confirmar presença</button></div>
 </div>
 </div>
+<section class="section memories" id="memorias" hidden><div class="wrap">
+<div class="reveal"><div class="eyebrow">Mural de memórias · antes de ir</div><h2>O que mais te <em>marcou?</em></h2><p class="lead">Escreva um momento de 2026 que você não quer esquecer. Cada memória vira um cartão no mural.</p></div>
+<div class="memories-grid">
+<div class="panel reveal" style="--d:.1s"><h3>Deixe sua memória</h3><form id="memory-form">
+<label for="author">Seu nome <span class="counter">(opcional)</span></label><input id="author" maxlength="60" autocomplete="given-name">
+<label for="event">Qual foi o momento?</label><select id="event"></select>
+<div class="field-row"><label for="memory">Sua memória</label><span class="counter" id="memory-count">0/700</span></div><textarea id="memory" maxlength="700" required placeholder="Aquele dia em que…"></textarea>
+<input class="hp" name="site" id="memory-site" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn primary" type="submit">Pregar no mural</button><p class="note" id="memory-note">Nesta prévia, as memórias ficam neste navegador.</p><p id="memory-status" role="status"></p></form></div>
+<div class="wall reveal" style="--d:.2s" id="entries" aria-live="polite"></div>
+</div></div></section>
 </section>
 </main>
-<footer><div class="wrap"><p class="footer-note">MOVE 2026 · Uma história escrita pelas mãos de Deus.</p><div><a href="https://drive.google.com/drive/folders/1Gb2FYPqbFFqFnDgg_cQW53vRA4KtOS8t?usp=sharing" target="_blank" rel="noopener noreferrer">Álbum de fotos da MOVE</a> · <a href="admin.html" class="admin-link">Administração</a>
+<footer><div class="wrap"><p class="footer-note">MOVE 2026 · Uma história escrita pelas mãos de Deus.</p><div><a href="https://drive.google.com/drive/folders/1Gb2FYPqbFFqFnDgg_cQW53vRA4KtOS8t?usp=sharing" target="_blank" rel="noopener noreferrer">Álbum de fotos da MOVE</a>
 </div></div></footer>
 <dialog id="portal" aria-label="Entrada da galeria">
   <div class="portal-scene" aria-hidden="true"><div class="portal-corridor"></div><div class="portal-stage"><div class="portal-door portal-door-left"></div><div class="portal-door portal-door-right"></div></div></div>
@@ -829,7 +829,7 @@ function openMonth(chapter) {
   } else if (!written) {
     const placeholder = document.createElement('p');
     placeholder.className = 'story-text';
-    placeholder.textContent = 'As histórias e os registros de ' + chapter.name.toLowerCase() + ' estão sendo reunidos. Tem uma lembrança desse mês? Deixe no mural de memórias, logo abaixo da galeria.';
+    placeholder.textContent = 'As histórias e os registros de ' + chapter.name.toLowerCase() + ' estão sendo reunidos. Tem uma lembrança desse mês? Deixe no mural de memórias, no fim da visita, depois do convite do culto.';
     story.append(placeholder);
   }
   byId('media-note').textContent = '';
@@ -851,7 +851,7 @@ async function api(path, options = {}) {
   const timer = setTimeout(() => controller.abort(), options.timeout || 25000);
   let response;
   try {
-    response = await fetch('/api/' + path, {method:options.method || 'GET', headers, body:options.body ? JSON.stringify(options.body) : undefined, signal:controller.signal});
+    response = await fetch('/api/' + path, {cache:'no-store', method:options.method || 'GET', headers, body:options.body ? JSON.stringify(options.body) : undefined, signal:controller.signal});
   } catch {
     throw new Error('Sem conexão com o site agora. Tente de novo.');
   } finally { clearTimeout(timer); }
@@ -920,7 +920,7 @@ function rebuildChapterMedia() {
 function wallList(m) {
   const all = window.FOTOS?.months?.[m] || [];
   const picked = siteConfig.destaques?.[m] ?? siteConfig.destaques?.[String(m)];
-  if (Array.isArray(picked) && picked.length) return picked.map(key => all.find(p => p.src === key)).filter(Boolean).slice(0, MAX_PAREDE);
+  if (Array.isArray(picked)) return picked.map(key => all.find(p => p.src === key)).filter(Boolean).slice(0, MAX_PAREDE);
   return all.slice(0, MAX_PAREDE);
 }
 function applyConfig(cfg) {
@@ -962,10 +962,10 @@ function applyConfig(cfg) {
 const sharedReady = (async () => {
   if (!/^https?:$/.test(location.protocol)) return;
   try {
-    const {fotos} = await api('fotos', {timeout:4000});
+    const {fotos} = await api('fotos');
     shared.on = true;
     for (const foto of fotos || []) addSharedPhoto(foto);
-    try { applyConfig(await api('config', {timeout:4000})); } catch {}
+    try { applyConfig(await api('config')); } catch (error) { console.warn('Configuração da galeria indisponível:', error); }
   } catch { return; }
   byId('memory-note').textContent = 'As memórias aparecem para todo mundo que visitar o site.';
   byId('enviar').hidden = false;
@@ -976,25 +976,6 @@ const sharedReady = (async () => {
     memories = (memorias || []).map(m => ({event:m.evento, text:m.texto, author:m.autor, id:m.id}));
     renderMemories();
   } catch {}
-  const params = new URLSearchParams(location.search);
-  if (params.has('admin')) {
-    if (!adminKey()) {
-      const senha = prompt('Senha de administração da MOVE:');
-      if (senha) try { sessionStorage.setItem(ADMIN_KEY, senha); } catch {}
-    }
-    if (adminKey()) {
-      try {
-        await api('confirmacoes');
-        document.body.classList.add('is-admin');
-        const bar = document.createElement('div'); bar.className = 'admin-bar'; bar.textContent = 'Modo administração';
-        document.body.append(bar);
-        loadAdminRsvp();
-      } catch (error) {
-        try { sessionStorage.removeItem(ADMIN_KEY); } catch {}
-        alert(error.message);
-      }
-    }
-  }
 })();
 
 /* =====================================================================
@@ -1119,7 +1100,7 @@ function showRoomStory(index, autoSeconds = 0) {
   if (index === names.length - 1) {
     text.textContent = HISTORIAS.Dezembro.texto?.trim() ? 'Isso não é o fim. É só o início de uma nova história.\n' + HISTORIAS.Dezembro.texto.trim() : 'Isso não é o fim. É só o início de uma nova história.\nEm cada encontro, Deus escreveu um pedaço da nossa história. Ainda há tanto para viver juntos. Vem descobrir com a gente como essa nova história vai começar.';
   } else {
-    text.textContent = HISTORIAS[name]?.texto?.trim() || 'As histórias de ' + name.toLowerCase() + ' estão sendo reunidas. Tem uma lembrança desse mês? Deixe no mural de memórias, logo abaixo da galeria.';
+    text.textContent = HISTORIAS[name]?.texto?.trim() || 'As histórias de ' + name.toLowerCase() + ' estão sendo reunidas. Tem uma lembrança desse mês? Deixe no mural de memórias, no fim da visita, depois do convite do culto.';
   }
   if (chapters[index].events) {
     const agenda = document.createElement('span');
@@ -1235,7 +1216,7 @@ async function startGallery() {
     ]);
     if (!atlas.complete || !atlas.naturalWidth) await new Promise(resolve => atlas.addEventListener('load', resolve, {once:true}));
     try { await byId('hero-logo').decode(); } catch {}
-    await Promise.race([sharedReady, new Promise(resolve => setTimeout(resolve, 4500))]);
+    await sharedReady;
     try { await Promise.race([document.fonts.load('italic 500 120px "Cormorant Garamond"'), new Promise(r => setTimeout(r, 1500))]); } catch {}
     gallery = buildGallery(THREE, RoomEnvironment, mergeGeometries);
     refreshGuide();
@@ -2403,7 +2384,6 @@ function openPhoto(src, thumb, name, meta = {}) {
   const large = byId('large-photo'), video = byId('large-video');
   const isVideo = meta.type === 'video';
   large.hidden = isVideo; video.hidden = !isVideo;
-  gallery?.pauseTour();
   if (isVideo) {
     large.removeAttribute('src');
     video.src = src;
@@ -2697,7 +2677,9 @@ function confettiBurst(host, origin) {
     window.setTimeout(() => bit.remove(), 1500);
   }
 }
-byId('rsvp').addEventListener('submit', event => {
+function revealMemoryWall() { byId('memorias').hidden = false; byId('memorias').scrollIntoView({behavior:'smooth', block:'start'}); }
+byId('skip-rsvp').addEventListener('click', revealMemoryWall);
+byId('rsvp').addEventListener('submit', async event => {
   event.preventDefault();
   const name = byId('guest').value.trim();
   const message = byId('rsvp-status');
@@ -2708,9 +2690,10 @@ byId('rsvp').addEventListener('submit', event => {
   const extra = Number(byId('guests-count').value);
   const company = extra ? (extra === 1 ? ' e quem vem com você' : ' e todo mundo que vem com você') : '';
   try { localStorage.setItem(rsvpKey,name); } catch {}
-  if (shared.on) api('confirmacoes', {method:'POST', body:{nome:name, pessoas:extra}}).then(loadAdminRsvp).catch(() => {});
+  if (shared.on) { try { await api('confirmacoes', {method:'POST', body:{nome:name, pessoas:extra}}); } catch (error) { message.textContent = error.message; return; } } else if (/^https?:$/.test(location.protocol)) { message.textContent = 'Não foi possível confirmar agora. Tente novamente.'; return; }
   message.textContent = 'Te esperamos, ' + name.split(' ')[0] + company + '! Sábado, 19h. ✦';
   confettiBurst(byId('confirmar'), event.submitter?.getBoundingClientRect());
+  setTimeout(() => { if (location.hash === '#culto') { revealMemoryWall(); setTimeout(() => byId('memory').focus({preventScroll:true}), 900); } }, 2600);
 });
 
 /* ---------- Mais momentos ---------- */

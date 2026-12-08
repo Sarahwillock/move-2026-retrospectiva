@@ -69,7 +69,7 @@ export async function readRecords(prefix, limite = 200) {
       if (!r.ok) return null;
       let dados = await r.json();
       if (prefix === 'confirmacoes/') {
-        if (!dados.enc) return null;
+        if (!dados.enc) return { ...dados, id: blob.url, legado: true };
         const key = privateKey();
         const decipher = createDecipheriv('aes-256-gcm', key, Buffer.from(dados.iv, 'base64'));
         decipher.setAuthTag(Buffer.from(dados.tag, 'base64'));

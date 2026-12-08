@@ -37,7 +37,7 @@ export default async function handler(req, res) {
         cursor = page.hasMore ? page.cursor : undefined;
       } while (cursor && fotos.length < 5000);
       fotos.sort((a, b) => new Date(a.em) - new Date(b.em));
-      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=20, stale-while-revalidate=60');
+      res.setHeader('Cache-Control', 'no-store');
       return res.status(200).json({ fotos });
     }
     if (req.method === 'POST') {

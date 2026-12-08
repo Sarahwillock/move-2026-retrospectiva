@@ -223,7 +223,7 @@ function wallKeys(mes) {
   const ocultas = new Set(config.ocultas);
   const visiveis = itemsOf(mes).filter(it => !ocultas.has(it.key));
   const escolhidas = config.destaques[mes];
-  if (Array.isArray(escolhidas) && escolhidas.length) return escolhidas.filter(k => visiveis.some(it => it.key === k));
+  if (Array.isArray(escolhidas)) return escolhidas.filter(k => visiveis.some(it => it.key === k));
   return visiveis.slice(0, MAX_PAREDE).map(it => it.key);
 }
 async function saveFotos(message) {
@@ -248,11 +248,14 @@ async function toggleWall(key) {
 }
 async function moveItem(item, destino) {
   const de = whereIs(item);
+  const target = destino === 'mais' ? 'mais' : Number(destino);
+  const previous = target === 'mais' ? [] : wallKeys(target);
   if (String(destino) === String(item.home)) delete config.movidas[item.key];
   else config.movidas[item.key] = destino === 'mais' ? 'mais' : Number(destino);
   if (config.destaques[de]) config.destaques[de] = config.destaques[de].filter(k => k !== item.key);
+  if (target !== 'mais' && !config.ocultas.includes(item.key) && previous.length < MAX_PAREDE && !previous.includes(item.key)) config.destaques[target] = [...previous, item.key];
   const nome = destino === 'mais' ? 'Mais momentos' : MESES[Number(destino) - 1];
-  await saveFotos('Foto movida para ' + nome + '.');
+  await saveFotos('Foto movida para ' + nome + (target !== 'mais' && previous.length >= MAX_PAREDE ? '. Galeria cheia: selecione a estrela após liberar uma vaga.' : '.'));
 }
 function renderChips() {
   const chips = [...MESES.map((nome, i) => [i + 1, nome]), ['mais', 'Mais momentos']];
@@ -269,7 +272,7 @@ function showMonth(mes) {
   const ocultas = new Set(config.ocultas);
   const items = itemsOf(mes);
   const parede = mes === 'mais' ? [] : wallKeys(mes);
-  const auto = mes !== 'mais' && !(Array.isArray(config.destaques[mes]) && config.destaques[mes].length);
+  const auto = mes !== 'mais' && !(Array.isArray(config.destaques[mes]));
   $('wall-info').hidden = mes === 'mais';
   $('wall-info').textContent = mes === 'mais' ? '' : '★ Galeria 3D de ' + MESES[mes - 1].toLowerCase() + ': ' + parede.length + ' de ' + MAX_PAREDE + ' fotos' + (auto ? ' (escolha automática: as primeiras do mês). Toque na estrela para escolher.' : '. As demais aparecem em “Ver todas as fotos”.');
   if (!items.length) { $('photo-grid').replaceChildren(el('div', {className:'empty', textContent:'Nenhuma foto neste mês ainda.'})); return; }
