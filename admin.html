@@ -48,6 +48,8 @@ textarea{min-height:120px;resize:vertical;font:500 1.1rem/1.5 var(--serif)}
 .tile{position:relative;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
 .tile .media{aspect-ratio:1;background:#140d08;display:block;width:100%;object-fit:cover}
 .tile .info{padding:8px 10px;display:grid;gap:6px}
+.tile select.move{padding:5px 8px;font-size:.8rem;border-radius:999px;min-height:32px;width:auto;max-width:100%}
+.wall-info{margin:0;padding:10px 14px;border-radius:10px;background:#ffe1af14;border:1px solid #ffe1af33;color:var(--gold-2);font-weight:650}
 .tile .who{font-size:.78rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile.off .media{opacity:.25;filter:grayscale(1)}
 .tile .badge{position:absolute;top:8px;left:8px}
@@ -96,6 +98,7 @@ td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
 <div class="panel" data-panel="fotos" hidden>
 <p class="hint">Fotos <b>enviadas pelas pessoas</b> podem ser apagadas de vez. Fotos <b>originais</b> do site podem ser ocultadas e mostradas de novo quando quiser.</p>
 <div class="chips" id="month-chips"></div>
+<p class="wall-info" id="wall-info"></p>
 <p class="status" id="photos-status" role="status"></p>
 <div class="grid" id="photo-grid"></div>
 </div>
@@ -132,7 +135,8 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 const quando = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}); };
 const say = (id, text, err = false) => { const s = $(id); s.textContent = text; s.classList.toggle('err', err); };
 
-let dados = null, config = {textos:{}, ocultas:[]}, enviadas = [];
+let dados = null, config = {textos:{}, ocultas:[], movidas:{}, destaques:{}}, enviadas = [];
+const MAX_PAREDE = 10;
 
 /* ---------- entrar ---------- */
 $('login').addEventListener('submit', async event => {
@@ -154,7 +158,7 @@ async function start() {
   $('login').hidden = true; $('app').hidden = false; $('logout').hidden = false;
   try {
     const [d, c, f] = await Promise.all([fetch('dados.json', {cache:'no-store'}).then(r => r.json()), api('config'), api('fotos')]);
-    dados = d; config = {textos:c.textos || {}, ocultas:c.ocultas || []}; enviadas = f.fotos || [];
+    dados = d; config = {textos:c.textos || {}, ocultas:c.ocultas || [], movidas:c.movidas || {}, destaques:c.destaques || {}}; enviadas = f.fotos || [];
   } catch (error) { say('texts-status', 'Não consegui carregar os dados: ' + error.message, true); return; }
   renderTexts(); renderChips(); showMonth(1);
 }
@@ -200,10 +204,55 @@ $('save-texts-2').addEventListener('click', e => saveTexts(e.currentTarget));
 
 /* ---------- fotos ---------- */
 let mesAtual = 1;
+function allItems() {
+  const items = [];
+  for (let m = 1; m <= 12; m++) for (const p of dados.months[m] || []) items.push({key:p.src, src:p.src, original:true, home:m});
+  for (const p of dados.mais || []) items.push({key:p.src, src:p.src, original:true, home:'mais'});
+  for (const f of enviadas) items.push({key:f.url, src:f.url, original:false, tipo:f.tipo, por:f.por, em:f.em, home:f.mes});
+  return items;
+}
+const whereIs = item => config.movidas[item.key] ?? item.home;
 function itemsOf(mes) {
-  const originais = (mes === 'mais' ? dados.mais : dados.months[mes] || []).map(p => ({key:p.src, src:p.src, original:true}));
-  const novos = mes === 'mais' ? [] : enviadas.filter(f => f.mes === mes).map(f => ({key:f.url, src:f.url, original:false, tipo:f.tipo, por:f.por, em:f.em}));
-  return [...originais, ...novos];
+  const all = allItems();
+  const stay = all.filter(it => String(it.home) === String(mes) && String(whereIs(it)) === String(mes));
+  const came = all.filter(it => String(it.home) !== String(mes) && String(whereIs(it)) === String(mes));
+  return [...stay.filter(it => it.original), ...stay.filter(it => !it.original), ...came];
+}
+// Fotos nas paredes da sala: as escolhidas ou, se nada foi escolhido, as 10 primeiras visíveis.
+function wallKeys(mes) {
+  const ocultas = new Set(config.ocultas);
+  const visiveis = itemsOf(mes).filter(it => !ocultas.has(it.key));
+  const escolhidas = config.destaques[mes];
+  if (Array.isArray(escolhidas) && escolhidas.length) return escolhidas.filter(k => visiveis.some(it => it.key === k));
+  return visiveis.slice(0, MAX_PAREDE).map(it => it.key);
+}
+async function saveFotos(message) {
+  say('photos-status', 'Salvando…');
+  try {
+    const r = await api('config', {method:'PUT', body:{fotos:{movidas:config.movidas, destaques:config.destaques}}});
+    config.movidas = r.movidas || {}; config.destaques = r.destaques || {};
+    showMonth(mesAtual);
+    say('photos-status', message);
+  } catch (error) { say('photos-status', error.message, true); }
+}
+async function toggleWall(key) {
+  const atual = wallKeys(mesAtual);
+  let lista;
+  if (atual.includes(key)) lista = atual.filter(k => k !== key);
+  else {
+    if (atual.length >= MAX_PAREDE) { say('photos-status', 'A galeria 3D aceita no máximo ' + MAX_PAREDE + ' fotos por mês. Tire a estrela de uma antes.', true); return; }
+    lista = [...atual, key];
+  }
+  config.destaques[mesAtual] = lista;
+  await saveFotos('Pronto! Galeria 3D de ' + MESES[mesAtual - 1].toLowerCase() + ': ' + lista.length + ' de ' + MAX_PAREDE + ' fotos.');
+}
+async function moveItem(item, destino) {
+  const de = whereIs(item);
+  if (String(destino) === String(item.home)) delete config.movidas[item.key];
+  else config.movidas[item.key] = destino === 'mais' ? 'mais' : Number(destino);
+  if (config.destaques[de]) config.destaques[de] = config.destaques[de].filter(k => k !== item.key);
+  const nome = destino === 'mais' ? 'Mais momentos' : MESES[Number(destino) - 1];
+  await saveFotos('Foto movida para ' + nome + '.');
 }
 function renderChips() {
   const chips = [...MESES.map((nome, i) => [i + 1, nome]), ['mais', 'Mais momentos']];
@@ -219,6 +268,10 @@ function showMonth(mes) {
   mesAtual = mes; renderChips(); say('photos-status', '');
   const ocultas = new Set(config.ocultas);
   const items = itemsOf(mes);
+  const parede = mes === 'mais' ? [] : wallKeys(mes);
+  const auto = mes !== 'mais' && !(Array.isArray(config.destaques[mes]) && config.destaques[mes].length);
+  $('wall-info').hidden = mes === 'mais';
+  $('wall-info').textContent = mes === 'mais' ? '' : '★ Galeria 3D de ' + MESES[mes - 1].toLowerCase() + ': ' + parede.length + ' de ' + MAX_PAREDE + ' fotos' + (auto ? ' (escolha automática: as primeiras do mês). Toque na estrela para escolher.' : '. As demais aparecem em “Ver todas as fotos”.');
   if (!items.length) { $('photo-grid').replaceChildren(el('div', {className:'empty', textContent:'Nenhuma foto neste mês ainda.'})); return; }
   $('photo-grid').replaceChildren(...items.map(item => {
     const off = ocultas.has(item.key);
@@ -226,6 +279,16 @@ function showMonth(mes) {
       ? Object.assign(el('video', {className:'media', muted:true, preload:'metadata', src:item.src + '#t=0.5'}), {playsInline:true})
       : el('img', {className:'media', src:item.src, loading:'lazy', alt:''});
     const actions = [];
+    if (mes !== 'mais' && !off) {
+      const naParede = parede.includes(item.key);
+      const star = el('button', {className:'btn small' + (naParede ? ' primary' : ''), type:'button', textContent:naParede ? '★ Na galeria 3D' : '☆ Galeria 3D', title:'Mostrar nas paredes da sala'});
+      star.addEventListener('click', () => toggleWall(item.key));
+      actions.push(star);
+    }
+    const mover = el('select', {className:'move', title:'Mover para outro mês'});
+    mover.append(el('option', {value:'', textContent:'Mover para…'}), ...MESES.map((nome, i) => el('option', {value:String(i + 1), textContent:nome, disabled:String(i + 1) === String(mes)})), el('option', {value:'mais', textContent:'Mais momentos', disabled:mes === 'mais'}));
+    mover.addEventListener('change', () => { if (mover.value) moveItem(item, mover.value); });
+    actions.push(mover);
     if (item.original) {
       const b = el('button', {className:'btn small' + (off ? ' primary' : ''), type:'button', textContent:off ? 'Mostrar de novo' : 'Ocultar'});
       b.addEventListener('click', () => toggleHidden(item.key, b));
@@ -236,7 +299,8 @@ function showMonth(mes) {
       actions.push(b);
     }
     const open = el('a', {className:'btn small', href:item.src, target:'_blank', rel:'noopener', textContent:'Abrir'});
-    const badge = el('span', {className:'tag badge', textContent:item.original ? (off ? 'oculta' : 'original') : (item.tipo === 'video' ? 'vídeo enviado' : 'enviada')});
+    const movida = config.movidas[item.key] !== undefined;
+    const badge = el('span', {className:'tag badge', textContent:(item.original ? (off ? 'oculta' : 'original') : (item.tipo === 'video' ? 'vídeo enviado' : 'enviada')) + (movida ? ' · movida' : '')});
     return el('div', {className:'tile' + (off ? ' off' : '')}, media, badge, item.tipo === 'video' ? el('span', {className:'play', textContent:'▶'}) : null,
       el('div', {className:'info'}, el('div', {className:'who', textContent:item.original ? item.src.split('/').pop() : 'por ' + (item.por || 'alguém') + ' · ' + quando(item.em)}), el('div', {style:'display:flex;gap:6px;flex-wrap:wrap'}, ...actions, open)));
   }));
